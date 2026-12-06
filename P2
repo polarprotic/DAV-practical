@@ -1,0 +1,44 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# monthly weather data of a city
+weather = pd.DataFrame({
+    "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "Temp": [14, 17, 23, 30, 35, 36, 32, 31, 30, 26, 20, 15],
+    "Humidity": [70, 62, 50, 38, 35, 50, 72, 78, 70, 55, 60, 68],
+    "Rainfall": [20, 15, 10, 8, 15, 60, 180, 200, 90, 15, 5, 12],
+})
+
+# scatter plot
+# scatter(x, y) puts one point for each (x, y) pair
+plt.scatter(weather["Temp"], weather["Humidity"])
+plt.title("Temperature vs Humidity")    # heading of the graph
+plt.xlabel("Temperature (C)")           # name of x axis
+plt.ylabel("Humidity (%)")              # name of y axis
+plt.show()                              # shows the graph
+
+# horizontal bar chart
+# barh(y, width) makes horizontal bars
+plt.barh(weather["Month"], weather["Rainfall"])
+plt.title("Monthly Rainfall")
+plt.xlabel("Rainfall (mm)")
+plt.ylabel("Month")
+plt.show()
+
+# histogram
+# bins=5 means the temperature range is divided into 5 groups
+# edgecolor="black" draws a black border on every bar
+plt.hist(weather["Temp"], bins=5, edgecolor="black")
+plt.title("Histogram of Temperature")
+plt.xlabel("Temperature (C)")
+plt.ylabel("Frequency")
+plt.show()
+
+# line graph
+# marker="o" puts a circle on every point of the line
+plt.plot(weather["Month"], weather["Temp"], marker="o")
+plt.title("Temperature over the year")
+plt.xlabel("Month")
+plt.ylabel("Temperature (C)")
+plt.show()
