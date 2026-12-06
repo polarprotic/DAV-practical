@@ -1,0 +1,33 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# creating the csv file
+marks = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Karan", "Neha", "Rahul"],
+    "Maths": [78, 85, 62, 90, 55],
+    "Science": [72, 80, 65, 92, 60],
+})
+# index=False means the row numbers are not saved in the file
+marks.to_csv("marks.csv", index=False)
+
+# reading the csv file
+data = pd.read_csv("marks.csv")
+print(data)
+
+# bar chart
+plt.bar(data["Name"], data["Maths"])
+plt.title("Maths Marks")
+plt.xlabel("Name")
+plt.ylabel("Marks")
+plt.show()
+
+# line graph
+# marker="o" puts a circle on every point
+# label= is the name of the line shown in the legend
+plt.plot(data["Name"], data["Maths"], marker="o", label="Maths")
+plt.plot(data["Name"], data["Science"], marker="o", label="Science")
+plt.title("Maths and Science Marks")
+plt.xlabel("Name")
+plt.ylabel("Marks")
+plt.legend()        # shows the box with the names of the lines
+plt.show()
