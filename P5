@@ -1,0 +1,33 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_diabetes
+from statsmodels.formula.api import ols
+from statsmodels.stats.anova import anova_lm
+
+# as_frame=True gives the data as a table, .frame has the target column also
+data = load_diabetes(as_frame=True).frame
+# keeping only the columns which are needed
+data = data[["bmi", "bp", "s1", "target"]]
+print(data.head())      # head() shows the first 5 rows
+
+# correlation
+# corr() gives the correlation between every pair of columns
+corr = data.corr()
+print(corr)
+# heatmap shows the table as colours
+# annot=True writes the number inside every box
+sns.heatmap(corr, annot=True)
+plt.title("Correlation")
+plt.show()
+
+# regression
+# "target ~ bmi + bp + s1" means target depends on bmi, bp and s1
+# (the left side of ~ is the output, the right side are the inputs)
+# fit() calculates the best line for the data
+model = ols("target ~ bmi + bp + s1", data=data).fit()
+# summary() prints R-squared, coefficients and p-values
+print(model.summary())
+
+# anova
+# anova_lm() gives the ANOVA table of the model (F value and p-value)
+print(anova_lm(model))
