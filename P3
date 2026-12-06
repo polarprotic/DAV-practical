@@ -1,0 +1,42 @@
+import pandas as pd
+import seaborn as sns
+from scipy import stats
+
+# loading the tips dataset (needs internet)
+tips = sns.load_dataset("tips")
+print(tips.head())      # head() shows the first 5 rows
+
+# chi-square test (is smoking related to gender?)
+# crosstab() counts how many people are in each sex-smoker combination
+table = pd.crosstab(tips["sex"], tips["smoker"])
+print(table)
+
+# chi2_contingency() gives 4 values:
+# chi-square value, p-value, degrees of freedom and expected counts
+chi2, p, dof, expected = stats.chi2_contingency(table)
+print("Chi-square value =", chi2)
+print("p-value =", p)
+
+# 0.05 is the level of significance (5%)
+if p < 0.05:
+    print("Reject H0")
+else:
+    print("Accept H0")
+
+# ANOVA F-test (is the average bill same on all days?)
+# tips["day"] == "Thur" selects only the rows of Thursday
+# ["total_bill"] then takes the bill column of those rows
+thur = tips[tips["day"] == "Thur"]["total_bill"]
+fri = tips[tips["day"] == "Fri"]["total_bill"]
+sat = tips[tips["day"] == "Sat"]["total_bill"]
+sun = tips[tips["day"] == "Sun"]["total_bill"]
+
+# f_oneway() takes the groups and gives the F value and p-value
+f, p = stats.f_oneway(thur, fri, sat, sun)
+print("F value =", f)
+print("p-value =", p)
+
+if p < 0.05:
+    print("Reject H0")
+else:
+    print("Accept H0")
