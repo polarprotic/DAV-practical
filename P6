@@ -1,0 +1,49 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.cluster import KMeans
+
+# daily returns of 6 stocks
+# seed(1) makes the random numbers same every time we run the program
+np.random.seed(1)
+stocks = ["TCS", "INFY", "HDFC", "ICICI", "ITC", "RELIANCE"]
+# normal(0.001, 0.02, (250, 6)) makes random numbers with average 0.001
+# and standard deviation 0.02, in 250 rows (days) and 6 columns (stocks)
+values = np.random.normal(0.001, 0.02, (250, 6))
+# columns=stocks gives the names to the columns
+returns = pd.DataFrame(values, columns=stocks)
+
+# histogram
+# bins=20 means the returns are divided into 20 bars
+# edgecolor="black" draws a black border on every bar
+plt.hist(returns["TCS"], bins=20, edgecolor="black")
+plt.title("Histogram of TCS Returns")
+plt.xlabel("Daily return")
+plt.ylabel("Frequency")
+plt.show()
+
+# heat map
+# corr() gives the correlation between the stocks
+# annot=True writes the number inside every box
+sns.heatmap(returns.corr(), annot=True)
+plt.title("Heat Map")
+plt.show()
+
+# clustering on return and risk
+# return = mean of daily returns, risk = standard deviation of daily returns
+df = pd.DataFrame({"Return": returns.mean(), "Risk": returns.std()})
+# n_clusters=2 means the stocks are divided into 2 groups
+# n_init=10 means the algorithm runs 10 times and the best result is kept
+# random_state=1 keeps the result same every time
+km = KMeans(n_clusters=2, n_init=10, random_state=1)
+# fit_predict() makes the groups and gives the group number (0 or 1)
+df["Cluster"] = km.fit_predict(df)
+print(df)
+
+# c=df["Cluster"] gives a different colour to each cluster
+plt.scatter(df["Risk"], df["Return"], c=df["Cluster"])
+plt.title("Clustering of Stocks")
+plt.xlabel("Risk")
+plt.ylabel("Return")
+plt.show()
