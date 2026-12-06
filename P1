@@ -1,0 +1,34 @@
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+
+# as_frame=True gives the data as a pandas table (DataFrame)
+# .frame gives the full table (4 measurement columns + target column)
+data = load_iris(as_frame=True).frame
+
+# taking only one column (sepal length) from the table
+x = data["sepal length (cm)"]
+
+print("Min =", x.min())
+print("Max =", x.max())
+print("Mean =", x.mean())
+print("Median =", x.median())
+
+# quantile([0.25, 0.5, 0.75]) gives the 25%, 50% and 75% values
+print("Quantiles:")
+print(x.quantile([0.25, 0.5, 0.75]))
+
+# std() is the standard deviation, var() is the variance
+print("Standard deviation =", x.std())
+print("Variance =", x.var())
+
+# summary
+# describe() gives count, mean, std, min, quartiles and max together
+print(x.describe())
+print(data.describe())
+
+# histograms
+# iloc[:, :4] means all rows and the first 4 columns (target is left out)
+# figsize=(10, 7) is the size of the figure (width, height)
+# bins=20 means the data is divided into 20 bars
+data.iloc[:, :4].hist(figsize=(10, 7), bins=20)
+plt.show()
